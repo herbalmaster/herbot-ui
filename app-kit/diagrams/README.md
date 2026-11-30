@@ -58,5 +58,10 @@ GitHub, the vault, an app page) is drawn by this one renderer, from the system's
 | end | End | white dot | the normal end |
 | gap | To do | amber dashed box | missing, broken or still to do (the only amber) |
 
+Choosing the kind is the adapter's job: a fixed wait that is meant to be there is a `delay`; a wait that ought to stop
+on an event but does not (Email's amber "plain wait" in the MKT-364 mock-up) is a `gap`, so it shows as To do.
+Resend's mapping (from TMH Brain - Email): trigger to `trigger`, wait_for_event to `wait`, delay to `delay` or `gap`,
+condition to `split`, send_email to `action`, an empty next to `end`, an empty event_received to `stop`.
+
 A new kind, shape or colour is a kit release from TMH Design System, asked for through the Control Tower; never
 draw your own.
