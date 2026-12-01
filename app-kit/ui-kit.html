@@ -47,7 +47,21 @@
 <tr><td>Areas, project marks and the status ring</td><td><code>--hb-area-ops, --hb-area-content, --hb-area-marketing, --hb-area-mine, --hb-app-ground, hbc-area-*, hbc-area-head, hbc-pmark, hbc-pmark--sm, hbc-ring, hbc-ring--ok, --warn, --fail, --unk, --off, --sm</code></td><td>1.9</td><td><a class="hbc-link" href="project-marks-example.html">project-marks-example.html</a></td><td><a class="hbc-link" href="../docs/app-kit-calm-ui.md#14-areas-project-marks-and-the-status-ring-19">14 Areas and project marks</a></td></tr>
 <tr><td>Home parts: KPI tiles, stacked graph, pie, traffic sources, Odoo cards list</td><td><code>hbc-kpis, hbc-kpi, hbc-kpi-k, -v, -d, -d--up, -d--dn, hbc-spark, hbc-chart, hbc-stack, hbc-axis, hbc-pie, hbc-pie-off, hbc-chart-legend, hbc-src-*, --hb-src-*, hbc-tasks, hbc-pmark--xs, hbc-task-due, --late</code></td><td>1.10</td><td><a class="hbc-link" href="home-parts-example.html">home-parts-example.html</a></td><td><a class="hbc-link" href="../docs/app-kit-calm-ui.md#15-home-parts-110">15 Home parts</a></td></tr>
 <tr><td>Herbot Home parts: compact cards, project tiles, panel rows, org tree, flow chart, skill rows</td><td><code>hbc-cards2, hbc-card, hbc-card-h, hbc-rline, hbc-pgroup, hbc-plabel, hbc-ptiles, hbc-ptile, hbc-pdlg, hbc-dnow, hbc-dsec, hbc-drow, hbc-org-*, hbc-flowsvg, fl-*, hbc-fio, hbc-viewsw, hbc-skills, hbc-skill, hbc-libs, hbc-tbl, hbc-sr, hbc-tabs--band</code></td><td>1.11</td><td><a class="hbc-link" href="herbot-home-example.html">herbot-home-example.html</a></td><td><a class="hbc-link" href="../docs/app-kit-calm-ui.md#16-herbot-home-parts-111">16 Herbot Home parts</a></td></tr>
+<tr><td>Predictive search for any search box over a list the page holds</td><td><code>data-predict, hb-predict.js, hbc-predict-wrap, hbc-predict-list, hbc-predict-row, hbc-predict-code, hbc-predict-name, hbc-predict-note, hbc-predict-none</code></td><td>1.13</td><td><a class="hbc-link" href="#part-predict">below</a></td><td><a class="hbc-link" href="../docs/app-kit-calm-ui.md#17-predictive-search-113">17 Predictive search</a></td></tr>
 </tbody></table></div>
+</section>
+<section class="hbc-sec" id="part-predict"><h2>Predictive search</h2>
+<p class="hbc-lede">Type a few letters of a code or a name, in any order. Up and Down move, Enter or a tap picks, Escape closes. Sample codes only.</p>
+<div class="hbc-fbar"><input type="search" data-predict="kit-predict-sample" data-predict-none="Nothing matches {q}" placeholder="Add a product: type a few letters" aria-label="Add a sample product"></div>
+<p class="hbc-dsub" id="kit-predict-out" aria-live="polite">Nothing picked yet.</p>
+<script type="application/json" id="kit-predict-sample">[
+ {"code":"SAMPLE-LAV-01","name":"Sample liner, lavender","note":"12 free","rank":1},
+ {"code":"SAMPLE-LAV-02","name":"Sample liner, lavender and neem","note":"4 free","rank":2},
+ {"code":"SAMPLE-ROSE-01","name":"Sample liner, rose","note":"30 free","rank":3},
+ {"code":"SAMPLE-WF-CEDAR","name":"Sample wardrobe freshener, cedar","note":"0 free"},
+ {"code":"SAMPLE-WCDL-GREY","name":"Sample wipe clean liner, grey"},
+ {"code":"SAMPLE-WCDL-SAGE","name":"Sample wipe clean liner, sage"}
+]</script>
 </section>
 </main>
 <script>
@@ -67,6 +81,11 @@
     });
   });
 })();
+/* Predictive search (kit 1.13): show what was picked. */
+document.addEventListener("predict:pick", function (e) {
+  document.getElementById("kit-predict-out").textContent = "Picked " + e.detail.code + ": " + e.detail.name;
+});
 </script>
+<script src="hb-predict.js" defer></script>
 </body>
 </html>
