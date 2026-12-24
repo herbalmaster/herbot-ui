@@ -1326,6 +1326,9 @@ table.hbc-colw--narrow:not(.hbc-compare) thead th:first-child,table.hbc-colw--wi
 /* A plain text link in the kit colours, for pages that have no link style of their own (the kit page uses it). */
 .hbc-link{color:var(--hbc-accent);text-decoration:none}
 .hbc-link:hover,.hbc-link:focus-visible{text-decoration:underline;text-underline-offset:2px}
+/* Kit 1.14 (DS-054, rule 23): a record or file with no address yet. Grey and dotted, so it is visibly not a link;
+   hb-link.js and hb_link.py make it, with the title "no link yet". */
+.hbc-nolink{color:var(--hbc-muted);text-decoration:underline dotted;text-underline-offset:3px;cursor:help}
 @media print{.hbc-colw{display:none}}
 
 /* ===================================================================================================

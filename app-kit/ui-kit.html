@@ -48,6 +48,7 @@
 <tr><td>Home parts: KPI tiles, stacked graph, pie, traffic sources, Odoo cards list</td><td><code>hbc-kpis, hbc-kpi, hbc-kpi-k, -v, -d, -d--up, -d--dn, hbc-spark, hbc-chart, hbc-stack, hbc-axis, hbc-pie, hbc-pie-off, hbc-chart-legend, hbc-src-*, --hb-src-*, hbc-tasks, hbc-pmark--xs, hbc-task-due, --late</code></td><td>1.10</td><td><a class="hbc-link" href="home-parts-example.html">home-parts-example.html</a></td><td><a class="hbc-link" href="../docs/app-kit-calm-ui.md#15-home-parts-110">15 Home parts</a></td></tr>
 <tr><td>Herbot Home parts: compact cards, project tiles, panel rows, org tree, flow chart, skill rows</td><td><code>hbc-cards2, hbc-card, hbc-card-h, hbc-rline, hbc-pgroup, hbc-plabel, hbc-ptiles, hbc-ptile, hbc-pdlg, hbc-dnow, hbc-dsec, hbc-drow, hbc-org-*, hbc-flowsvg, fl-*, hbc-fio, hbc-viewsw, hbc-skills, hbc-skill, hbc-libs, hbc-tbl, hbc-sr, hbc-tabs--band</code></td><td>1.11</td><td><a class="hbc-link" href="herbot-home-example.html">herbot-home-example.html</a></td><td><a class="hbc-link" href="../docs/app-kit-calm-ui.md#16-herbot-home-parts-111">16 Herbot Home parts</a></td></tr>
 <tr><td>Predictive search for any search box over a list the page holds</td><td><code>data-predict, hb-predict.js, hbc-predict-wrap, hbc-predict-list, hbc-predict-row, hbc-predict-code, hbc-predict-name, hbc-predict-note, hbc-predict-none</code></td><td>1.13</td><td><a class="hbc-link" href="#part-predict">below</a></td><td><a class="hbc-link" href="../docs/app-kit-calm-ui.md#17-predictive-search-113">17 Predictive search</a></td></tr>
+<tr><td>Record and file links: every named Odoo record or file is the link (rule 23)</td><td><code>data-hb-record, data-hb-project, data-hb-file, hb-link.js, hb_link.py, hbc-link, hbc-nolink</code></td><td>1.14</td><td><a class="hbc-link" href="#part-link">below</a></td><td><a class="hbc-link" href="../docs/app-kit-calm-ui.md#18-record-and-file-links-114">18 Record and file links</a></td></tr>
 </tbody></table></div>
 </section>
 <section class="hbc-sec" id="part-predict"><h2>Predictive search</h2>
@@ -62,6 +63,15 @@
  {"code":"SAMPLE-WCDL-GREY","name":"Sample wipe clean liner, grey"},
  {"code":"SAMPLE-WCDL-SAGE","name":"Sample wipe clean liner, sage"}
 ]</script>
+</section>
+<section class="hbc-sec" id="part-link"><h2>Record and file links</h2>
+<p class="hbc-lede">The name is the link and opens in a new tab. A record or file with no address yet shows as grey and dotted, never as a dead link.</p>
+<ul>
+<li>Odoo card: <a data-hb-record="project.task:2931" data-hb-project="46">[STATUS] Design System</a></li>
+<li>Odoo project: <a data-hb-record="project.project:46">Design System</a></li>
+<li>File on GitHub: <a data-hb-file="herbalmaster/tmh-design-system:docs/ui-rules.md">docs/ui-rules.md</a></li>
+<li>No address yet: <a data-hb-record="purchase.order:">a purchase order not saved yet</a></li>
+</ul>
 </section>
 </main>
 <script>
@@ -87,5 +97,6 @@ document.addEventListener("predict:pick", function (e) {
 });
 </script>
 <script src="hb-predict.js" defer></script>
+<script src="hb-link.js" defer></script>
 </body>
 </html>

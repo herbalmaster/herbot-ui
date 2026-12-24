@@ -21,6 +21,19 @@ Then paste `app-kit/font-size-control.html` just inside `<body>`, unchanged.
 
 `app-kit/example.html` shows the kit in use.
 
+## Every record and file is a link (rule 23)
+
+On every app screen, a named Odoo record or file is the link to it, opening in a new tab, never a bare number or path.
+No link carries a key or token; a record or file with no address yet says so. The kit does it for you:
+
+```html
+<script src="https://herbalmaster.github.io/herbot-ui/hb-link.js" defer></script>
+<a data-hb-record="purchase.order:1011">P01011, FSDLS to assemble at MWH</a>
+<a data-hb-file="herbalmaster/tmh-design-system:docs/ui-rules.md">docs/ui-rules.md</a>
+```
+
+Apps that build HTML in Python use `app-kit/hb_link.py`. `app-kit/ui-kit.html#part-link` shows it.
+
 ## Installable apps
 
 `app-kit/icons/<app>/` holds each internal app's icon set and manifest, with `app-kit/sw.js` and
