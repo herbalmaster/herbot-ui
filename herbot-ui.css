@@ -1614,3 +1614,28 @@ svg.hbc-pie .hbc-pie-off,svg.hbc-stack .hbc-pie-off{opacity:.25}
 .hbc-predict-note{margin-left:auto;color:var(--hbc-muted);font-size:var(--hb-text-xs)}
 .hbc-predict-none{padding:6px 10px;color:var(--hbc-muted)}
 @media (pointer:coarse){.hbc-predict-row{min-height:44px;align-items:center}}
+
+/* ===================================================================================================
+   THE SETUP PAGE (1.15, DS-014). The styles app-kit/setup-page.html used to carry in a style block, so a
+   copied /setup page links this file and nothing else. Spec: docs/app-kit-setup-page.md. Put
+   class="hb-setup-page" on <body> for the ground and the column; the table and states work without it.
+   The four states use the kit's status colours (the hbc- tokens of the calmer UI), a dot and a word.
+   =================================================================================================== */
+:root{
+  --hb-st-ok:var(--hbc-accent);    /* Set up: the call succeeded */
+  --hb-st-fail:var(--hbc-red);     /* Not set up: missing, wrong, or the call failed */
+  --hb-st-warn:var(--hbc-amber);   /* Degraded: works, but not as expected */
+  --hb-st-unknown:#9fb4a9;         /* Could not check: never a silent pass */
+}
+.hb-setup-page{margin:0;background:#0b1618;color:#e3eee8}
+.hb-setup-page main{max-width:820px;margin:0 auto;padding:24px 24px var(--hb-fontsize-gutter)}
+.hb-setup-page footer{margin-top:24px;color:#93ac9e}
+.hb-setup{width:100%;border-collapse:collapse}
+.hb-setup td,.hb-setup th{padding:10px 8px;border-bottom:1px solid #28473a;vertical-align:top;text-align:left}
+.hb-setup .what{color:#93ac9e}
+.hb-state{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-weight:var(--hb-weight-medium)}
+.hb-state::before{content:"";width:.6em;height:.6em;border-radius:50%;background:currentColor;flex:none}
+.hb-state.is-ok{color:var(--hb-st-ok)}
+.hb-state.is-fail{color:var(--hb-st-fail)}
+.hb-state.is-warn{color:var(--hb-st-warn)}
+.hb-state.is-unknown{color:var(--hb-st-unknown)}
