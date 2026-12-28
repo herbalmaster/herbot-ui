@@ -9,28 +9,15 @@
         contains no part of any secret at all.
      3. Also report runtime facts that fail silently: git checkout present, database reachable,
         schema version, when the last job ran.
-     4. Put it behind whatever gate the app's own data sits behind. Never more open. -->
+     4. Put it behind whatever gate the app's own data sits behind. Never more open.
+     Its styles are in herbot-ui.css (kit 1.15, DS-014): this page carries no style block. -->
 <html lang="en" class="hb-dense">
 <head>
 <meta charset="utf-8">
 <title>Setup · APP NAME</title>
 <link rel="stylesheet" href="https://herbalmaster.github.io/herbot-ui/herbot-ui.css">
-<style>
-  body{margin:0;background:#0b1618;color:#e3eee8}
-  main{max-width:820px;margin:0 auto;padding:24px 24px var(--hb-fontsize-gutter)}
-  .hb-setup{width:100%;border-collapse:collapse}
-  .hb-setup td,.hb-setup th{padding:10px 8px;border-bottom:1px solid #28473a;vertical-align:top}
-  .hb-setup .what{color:#93ac9e}
-  .hb-state{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-weight:500}
-  .hb-state::before{content:"";width:.6em;height:.6em;border-radius:50%;background:currentColor}
-  .is-ok{color:#7fd0a0}      /* set up — the call succeeded */
-  .is-fail{color:#e27a6e}    /* not set up — missing, wrong, or the call failed */
-  .is-warn{color:#e3b75c}    /* degraded — works, but not as expected */
-  .is-unknown{color:#9fb4a9} /* could not check */
-  footer{margin-top:24px;color:#93ac9e}
-</style>
 </head>
-<body>
+<body class="hb-setup-page">
 <main>
   <h1>Setup</h1>
   <p>What this app needs, and whether it has it. Each row is checked by <em>using</em> the
